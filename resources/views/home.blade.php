@@ -2,7 +2,6 @@
 @section('head_meta')
 
 
-<link rel="canonical" href="{{ url('/') }}" />
 <link rel="amphtml" href="{{ url(route('home_amp')) }}" />
 <meta name="msvalidate.01" content="28A3CA7354B2B1F914535B18315E31FC" />
 <meta name="apple-mobile-web-app-capable" content="yes" />

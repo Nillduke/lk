@@ -20,7 +20,7 @@
 <script async custom-element="amp-form" src="https://cdn.ampproject.org/v0/amp-form-0.1.js"></script>
 <!--Import Page Related Scripts-->
 <!--AMP HTML files require a canonical link pointing to the regular HTML. If no HTML version exists, it should point to itself.-->
-<link rel="canonical" href="{{ url('/') }}">
+<link rel="canonical" href="{{ \App\Support\CanonicalUrl::forRequest(request()) }}">
 <link rel="icon" href="/frontend/images/favicon.png" type="image/x-icon">
 <link rel="shortcut icon" href="/frontend/images/favicon.png" />
 

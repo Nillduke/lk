@@ -36,6 +36,7 @@ $pageKind = match (true) {
     @endif
     
     <!-- Self-hosted typography and icons -->
+    @include('include.catalogue-meta')
     @yield('head_meta')
     @php $styleManifest = json_decode(file_get_contents(public_path('frontend/dist/manifest.json')), true); @endphp
     @php

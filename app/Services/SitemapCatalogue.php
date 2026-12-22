@@ -30,7 +30,7 @@ class SitemapCatalogue
         if ($this->pages !== null) return $this->pages;
         $names = ['home','all_reports','news_list','aboutus','services','faqs','howToOrder','disclaimer','termsConditions','refundPolicy','privacyPolicy','contactus','html_sitemap'];
         $entries = [];
-        foreach ($names as $name) $entries[route($name)] = ['loc' => route($name), 'updated_at' => null];
+        foreach ($names as $name) $entries[rtrim(route($name), '/')] = ['loc' => rtrim(route($name), '/'), 'updated_at' => null];
         foreach (DB::table('lr_pages')->where('status', 1)->orderBy('id')->get(['slug','updated_at']) as $page) {
             // Only include CMS slugs that the public router will actually display.
             if (!$page->slug || str_starts_with($page->slug, '/') || preg_match('~^(?:authuser|auth|uploads|storage|frontend|vendor)(?:/|$)~i', $page->slug)) continue;

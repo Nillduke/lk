@@ -4,6 +4,17 @@
     </IfModule>
 
     RewriteEngine On
+    # Canonical public host and clean page paths; keep local WAMP hosts working.
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?eternityinsights\.com(?::[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} ^(.+?)/+$
+    RewriteRule ^ https://www.eternityinsights.com%1 [R=301,L,NE]
+
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteCond %{HTTP_HOST} ^eternityinsights\.com(?::[0-9]+)?$ [NC]
+    RewriteRule ^ https://www.eternityinsights.com%{REQUEST_URI} [R=301,L,NE]
+
     # Serve validated media extensions directly once an original has been extracted.
     RewriteCond %{REQUEST_FILENAME} -f
     RewriteRule ^uploads/.+\.(svg|jpe?g|png|gif|webp|ico|pdf|xlsx|csv|txt|crtx)$ - [L,NC]
@@ -17,7 +28,8 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
-    # Redirect Trailing Slashes If Not A Folder...
+    # Local development trailing-slash normalization (public hosts handled above).
+    RewriteCond %{HTTP_HOST} !^(?:www\.)?eternityinsights\.com(?::[0-9]+)?$ [NC]
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]

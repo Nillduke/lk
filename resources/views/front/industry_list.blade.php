@@ -1,6 +1,5 @@
 @extends('layout.default')
 @section('head_meta')
-@include('include.catalogue-meta')
 @endsection
 @section('content')
 <div class="catalogue-page catalogue-industry">
