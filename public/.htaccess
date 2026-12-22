@@ -13,7 +13,9 @@
 
     RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
     RewriteCond %{HTTP_HOST} ^eternityinsights\.com(?::[0-9]+)?$ [NC]
-    RewriteRule ^ https://www.eternityinsights.com%{REQUEST_URI} [R=301,L,NE]
+    # THE_REQUEST retains the public path after an internal sitemap rewrite.
+    RewriteCond %{THE_REQUEST} "\s(/[^\s?]*)"
+    RewriteRule ^ https://www.eternityinsights.com%1 [R=301,L,NE]
 
     # Serve validated media extensions directly once an original has been extracted.
     RewriteCond %{REQUEST_FILENAME} -f
