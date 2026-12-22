@@ -87,7 +87,7 @@ return view($view, ['title' => $title, 'countries' => $this->countries(), 'indus
         }
         $list = $q->orderByDesc('r.pub_date')->paginate($perPage)->withQueryString();
 
-        return view($industry ? 'front.industry_list' : 'front.all_reports', ['title' => $industry ? ($industry->meta_title ?: $industry->name.' Market Research Reports') : 'All Reports | '.config('app.name'), 'industry' => $industry, 'cataloguePagination' => $list, 'list' => $list->items(), 'pager' => $list->links()->toHtml(), 'categories' => DB::table('categories')->get()->all(), 'keySector' => $request->keySectors, 'keyRegionsCovered' => $request->keyRegionsCovered, 'selectPrice' => $price, 'selectPeriod' => $request->selectPeriod]);
+        return view($industry ? 'front.industry_list' : 'front.all_reports', ['title' => $industry ? ($industry->meta_title ?: $industry->name.' Market Research Reports') : 'All Reports | '.config('app.name'), 'meta_description' => \App\Support\CatalogueMeta::description($industry, $list->currentPage()), 'industry' => $industry, 'cataloguePagination' => $list, 'list' => $list->items(), 'pager' => $list->links()->toHtml(), 'categories' => DB::table('categories')->get()->all(), 'keySector' => $request->keySectors, 'keyRegionsCovered' => $request->keyRegionsCovered, 'selectPrice' => $price, 'selectPeriod' => $request->selectPeriod]);
     }
 
     public function report(Request $request, $slug)
