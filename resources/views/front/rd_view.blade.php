@@ -190,7 +190,7 @@
                 <div class="col-12">
                     <div class="d-flex">
                         <div class="flex-grow-1 ms-3">
-                            @php($reportHeading = \App\Support\ReportHeading::for($report))
+                            @php $reportHeading = \App\Support\ReportHeading::for($report); @endphp
                             <h1 class="report-title report-heading-short" id="report-page-title">{{ $reportHeading['title'] }}</h1>
                             @if($reportHeading['subtitle'] !== '')<p class="report-heading-subtitle">{{ $reportHeading['subtitle'] }}</p>@endif
                             <ul class="list-inline rd-info mt-3 mb-2">

@@ -638,7 +638,7 @@ font-weight: 600;}
         <div class="row">
             <div class="col-12 rd-details-container">
                 <div class="rd-details">
-                    @php($reportHeading = \App\Support\ReportHeading::for($report))
+                    @php $reportHeading = \App\Support\ReportHeading::for($report); @endphp
                     <h1 class="rd-title report-heading-short">{{ $reportHeading['title'] }}</h1>
                     @if($reportHeading['subtitle'] !== '')<p class="report-heading-subtitle">{{ $reportHeading['subtitle'] }}</p>@endif
                     <div>

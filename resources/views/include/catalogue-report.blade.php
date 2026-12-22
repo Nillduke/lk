@@ -1,4 +1,4 @@
-@php($reportHeading = \App\Support\ReportHeading::for($report))
+@php $reportHeading = \App\Support\ReportHeading::for($report); @endphp
                     <div class="latRepbox catalogue-report-card">
                         <div class="d-flex">
                             <div class="flex-shrink-0 repcover-min listcover">
