@@ -589,6 +589,9 @@ font-weight: 600;}
 @include('include.amp-interior-design')
 @include('include.amp-mobile-responsive')
 @include('include.amp-performance')
+ .rd-title.report-heading-short{display:block;max-height:none;overflow:visible;-webkit-line-clamp:unset;text-align:left;font-size:28px;line-height:1.3;font-weight:700}
+.report-heading-subtitle{font-size:16px;line-height:1.7;color:#42536b;margin:12px 0 18px;overflow-wrap:anywhere}
+@media(max-width:767px){.rd-title.report-heading-short{font-size:23px}.report-heading-subtitle{font-size:14px}}
 </style>
 <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style><noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
 <script async custom-element="amp-bind" src="https://cdn.ampproject.org/v0/amp-bind-0.1.js"></script>
@@ -635,7 +638,9 @@ font-weight: 600;}
         <div class="row">
             <div class="col-12 rd-details-container">
                 <div class="rd-details">
-                    <h1 class="rd-title" [class]="reportTitleExpanded ? 'rd-title is-expanded' : 'rd-title'">{{ $report->title }}</h1><button class="amp-title-toggle" type="button" on="tap:AMP.setState({reportTitleExpanded: !reportTitleExpanded})" [text]="reportTitleExpanded ? 'Show less' : 'Read full title'">Read full title</button>
+                    @php($reportHeading = \App\Support\ReportHeading::for($report))
+                    <h1 class="rd-title report-heading-short">{{ $reportHeading['title'] }}</h1>
+                    @if($reportHeading['subtitle'] !== '')<p class="report-heading-subtitle">{{ $reportHeading['subtitle'] }}</p>@endif
                     <div>
                         <ul class="detail-list">
                             <li><strong>Category:</strong>{{ $report->category_name }}</li>

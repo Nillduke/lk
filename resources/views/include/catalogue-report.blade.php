@@ -1,3 +1,4 @@
+@php($reportHeading = \App\Support\ReportHeading::for($report))
                     <div class="latRepbox catalogue-report-card">
                         <div class="d-flex">
                             <div class="flex-shrink-0 repcover-min listcover">
@@ -11,10 +12,10 @@
                                 <div class="txt-min">{{ $report->keyword }} Market</div>
                             </div>
                             <div class="flex-grow-1 ms-3">
-                                <h4 class="similar-rep-title catalogue-report-title">
-                                    <a href="{{ route('rd_view',$report->slug) }}">{{ $report->title }}</a>
+                                <h4 class="similar-rep-title catalogue-report-title report-heading-short">
+                                    <a href="{{ route('rd_view',$report->slug) }}">{{ $reportHeading['title'] }}</a>
                                 </h4>
-                                <div class="title-toggle-slot"><button class="catalogue-title-toggle" type="button" aria-expanded="false" hidden>Show full title <span aria-hidden="true">+</span></button></div>
+                                @if($reportHeading['subtitle'] !== '')<p class="catalogue-report-subtitle">{{ $reportHeading['subtitle'] }}</p>@endif
                                 <ul class="list-inline rd-info latrep-info mt-2 mb-3">
                                     <li class="list-inline-item latrep-contents catalogue-report-code">Report ID: {{ $report->id }}</li>
                                     <li class="list-inline-item latrep-contents">{{ site_date($report->pub_date, 'M Y') }}</li>
