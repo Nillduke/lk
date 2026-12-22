@@ -13,11 +13,11 @@ class ReportSeo
     public function keyword(object $report): string
     {
         $title = $this->text($report->title ?? '');
-        $fromTitle = trim(preg_split('/\s+Market\b/i', $title, 2)[0]);
+        $fromTitle = trim(preg_split('/\s+Market\b|(?<=\))Market\b/i', $title, 2)[0]);
         $keyword = $this->text($report->keyword ?? '');
         // Legacy keyword columns were limited to 100 characters; retain a full market name.
         if ($keyword === '' || (mb_strlen($keyword) >= 100 && mb_strlen($fromTitle) > mb_strlen($keyword))) $keyword = $fromTitle;
-        $keyword = trim(preg_replace('/(?:\s+Market)+$/i', '', $keyword));
+        $keyword = trim(preg_replace('/\bMarket(?:\s+Market)*$/i', '', $keyword));
         if ($keyword === '' || preg_match('/\[(?:KEYWORD|Market Name)\]|^XX(?:\.XX)?$/i', $keyword)) throw new \RuntimeException('Missing market keyword');
         return $keyword;
     }

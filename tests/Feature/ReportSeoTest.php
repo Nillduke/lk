@@ -69,6 +69,14 @@ class ReportSeoTest extends TestCase
         $this->assertStringNotContainsString('{',$result['meta_description']);
     }
 
+    public function test_market_attached_to_closing_parenthesis_is_not_repeated(): void
+    {
+        $result=app(ReportSeo::class)->generate((object)['id'=>1,'keyword'=>'Tetraethylenepentamine (TEPA)Market','title'=>'Tetraethylenepentamine (TEPA)Market Size, Share, Forecast 2026-2035']);
+        $this->assertSame('Tetraethylenepentamine (TEPA)',$result['keyword']);
+        $this->assertStringContainsString('(TEPA) Market Size',$result['meta_title']);
+        $this->assertStringNotContainsString('Market Market',$result['meta_title']);
+    }
+
     public function test_all_fifteen_pairs_rotate_stably_without_placeholders_or_duplicate_market(): void
     {
         $titles=[]; $descriptions=[];
