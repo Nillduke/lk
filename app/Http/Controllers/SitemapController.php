@@ -39,6 +39,8 @@ class SitemapController extends Controller
     }
     public function robots()
     {
-        return response("User-agent: *\nDisallow:\n\nSitemap: ".route('sitemap.index')."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8', 'Cache-Control' => 'no-cache, must-revalidate']);
+        // Keep published crawler preferences when Cloudflare robots injection is disabled.
+        $content = str_replace('{{SITEMAP_URL}}', route('sitemap.index'), file_get_contents(resource_path('seo/robots.txt')));
+        return response($content, 200, ['Content-Type' => 'text/plain; charset=UTF-8', 'Cache-Control' => 'no-cache, must-revalidate']);
     }
 }
