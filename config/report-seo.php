@@ -1,0 +1,41 @@
+<?php
+
+return [
+    // Templates supplied in Meta titles and Des.docx. Metadata years fixed to 2027-2035 at the site owner's request.
+    'fixed_start_year' => 2027,
+    'fixed_end_year' => 2035,
+    'titles' => [
+        '{KEYWORD} Market Size, Share & Forecast {END_YEAR}',
+        '{KEYWORD} Market Size & Growth Report, {PERIOD}',
+        '{KEYWORD} Market Share & Trends Analysis {END_YEAR}',
+        '{KEYWORD} Market Size, Trends & Forecast to {END_YEAR}',
+        '{KEYWORD} Market Growth Analysis, {PERIOD}',
+        '{KEYWORD} Market Report: Size, Share & Trends',
+        '{KEYWORD} Market Outlook & Forecast {PERIOD}',
+        '{KEYWORD} Industry Analysis & Forecast to {END_YEAR}',
+        '{KEYWORD} Market Trends & Growth Drivers {END_YEAR}',
+        '{KEYWORD} Market Forecast {END_YEAR}: Size & CAGR',
+        '{KEYWORD} Market Share by Region & Top Companies',
+        '{KEYWORD} Market Size by Type & Application',
+        '{KEYWORD} Market Opportunities & Outlook {END_YEAR}',
+        '{KEYWORD} Market Size, Share & Trends',
+        '{KEYWORD} Market Demand & Revenue Forecast {END_YEAR}',
+    ],
+    'descriptions' => [
+        '{KEYWORD} market size, share and forecast to {END_YEAR}. Review growth drivers, key segments, regional trends and top companies.',
+        '{KEYWORD} market analysis for {PERIOD}, covering revenue, CAGR, demand drivers, restraints and top companies.',
+        '{KEYWORD} market growth to {END_YEAR}: see size estimates, leading segments, regional insights and top companies.',
+        '{KEYWORD} market insights on value, demand, emerging trends and top companies. Forecasts by region to {END_YEAR}.',
+        '{KEYWORD} market report comparing top companies, market shares and growth strategies, with forecasts through {END_YEAR}.',
+        '{KEYWORD} market trends, segment shares, regional growth and top companies, with forecasts for {PERIOD}.',
+        '{KEYWORD} industry analysis of drivers, challenges, opportunities and top companies to support planning to {END_YEAR}.',
+        '{KEYWORD} market outlook for {PERIOD}: revenue growth, key applications, regional performance and top companies.',
+        '{KEYWORD} market forecasts, segment analysis, investment opportunities and profiles of top companies through {END_YEAR}.',
+        '{KEYWORD} market size, share, CAGR and outlook by type, application and region, plus top companies.',
+        '{KEYWORD} demand drivers, leading regions, new opportunities and top companies shaping {PERIOD}.',
+        '{KEYWORD} market forecast to {END_YEAR} with revenue estimates, growth trends, segment breakdowns and top companies.',
+        '{KEYWORD} market value, CAGR, key trends and segments, plus top companies and their outlook to {END_YEAR}.',
+        '{KEYWORD} market opportunities: data on demand, pricing factors, regional growth and top companies to {END_YEAR}.',
+        '{KEYWORD} market outlook covering growth drivers, risks, key segments and top companies. Forecasts to {END_YEAR}.',
+    ],
+];
